@@ -11,6 +11,8 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 // Load environment variables from .env into process.env
 dotenv.config();
 
