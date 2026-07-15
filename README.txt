@@ -1,4 +1,4 @@
-# 💬 ChatSphere - Real-Time MERN Chat Application
+# 💬 NexChat - Real-Time MERN Chat Application
 
 A modern, full-stack real-time chat application built with the **MERN Stack** and **Socket.IO**. ChatSphere enables users to communicate instantly through a secure and responsive messaging platform featuring JWT authentication, real-time messaging, user profiles, and a clean modern interface.
 

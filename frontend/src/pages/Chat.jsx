@@ -11,19 +11,19 @@ const Chat = () => {
   const [selectedUser, setSelectedUser] = useState(null);
 
   return (
-    <div className="flex w-full h-screen bg-background">
+    <div className='flex w-full h-screen bg-background'>
       {/* Left: 30% */}
-      <div className="w-[30%] hidden md:block">
+      <div className='w-[30%] hidden md:block'>
         <Sidebar selectedUser={selectedUser} onSelectUser={setSelectedUser} />
       </div>
 
       {/* Middle: 45% (grows to fill remaining space on smaller screens) */}
-      <div className="flex-1 md:w-[45%]">
+      <div className='flex-1 md:w-[45%]'>
         <ChatWindow selectedUser={selectedUser} />
       </div>
 
       {/* Right: 25% */}
-      <div className="w-[25%] hidden lg:block">
+      <div className='w-[25%] hidden lg:block'>
         <ProfilePanel />
       </div>
     </div>

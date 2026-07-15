@@ -32,7 +32,7 @@ const userSchema = new mongoose.Schema(
   },
   {
     timestamps: true, // Automatically adds createdAt and updatedAt fields
-  }
+  },
 );
 
 module.exports = mongoose.model("User", userSchema);

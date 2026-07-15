@@ -70,8 +70,8 @@ const ChatWindow = ({ selectedUser }) => {
 
   if (!selectedUser) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-background text-text/50">
-        Select a conversation to start chatting
+      <div className="flex items-center justify-center pt-5 bg-background text-text/50">
+         Select a conversation from ChatBox to start chatting
       </div>
     );
   }
@@ -79,7 +79,7 @@ const ChatWindow = ({ selectedUser }) => {
   const isOnline = onlineUsers.includes(selectedUser._id);
 
   return (
-    <div className="flex-1 flex flex-col bg-background">
+    <div className="flex flex-col bg-background">
       {/* Header */}
       <div className="flex items-center gap-3 p-4 border-b border-accent/20 bg-card">
         <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-semibold">

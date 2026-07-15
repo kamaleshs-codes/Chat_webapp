@@ -11,10 +11,10 @@ function App() {
   return (
     <SocketProvider>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path='/login' element={<Login />} />
+        <Route path='/register' element={<Register />} />
         <Route
-          path="/"
+          path='/'
           element={
             <ProtectedRoute>
               <Chat />
