@@ -14,21 +14,66 @@ const MessageInput = ({ onSend }) => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-center gap-2 p-3 border-t border-accent/20 bg-card"
-    >
-      <input
-        type="text"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Type a message..."
-        className="flex-1 bg-background border border-accent/30 rounded-full px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
-      />
+      className='flex items-center gap-4 px-6 py-4 bg-card border-t-2 border-accent/20'>
+      {/* Message Input */}
+      <div
+        className='
+        flex-1
+        flex
+        items-center
+        h-14
+        px-5
+        rounded-2xl
+        border-2
+        border-accent/30
+        bg-background
+        transition-all
+        duration-300
+        focus-within:border-primary
+        focus-within:ring-4
+        focus-within:ring-primary/10
+      '>
+        <input
+          type='text'
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder='Write your message...'
+          className='
+          w-full
+          bg-transparent
+          outline-none
+          text-[15px]
+          font-medium
+          placeholder:text-text/50
+          placeholder:font-medium
+        '
+        />
+      </div>
+
+      {/* Send Button */}
       <button
-        type="submit"
-        className="bg-primary text-white p-3 rounded-full hover:opacity-90 disabled:opacity-50"
+        type='submit'
         disabled={!text.trim()}
-      >
-        <FiSend />
+        className='
+        w-14
+        h-14
+        flex
+        items-center
+        justify-center
+        rounded-2xl
+        bg-primary
+        text-white
+        shadow-md
+        transition-all
+        duration-300
+        hover:scale-105
+        hover:shadow-lg
+        active:scale-95
+        disabled:opacity-50
+        disabled:cursor-not-allowed
+        disabled:hover:scale-100
+      '>
+        <FiSend size={20} />
       </button>
     </form>
   );
