@@ -2,7 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import { FiSearch } from "react-icons/fi";
 // import NexChatIcon from "../assets/nexchat-icon.ico";
 // import NexChatLogo from "../assets/nexchat-logo.png";
-import NexChatLogo from "../assets/nexchat-logo.png";
+import NexChatLogo from "../assets/brandlogo.png";
 import api from "../services/api";
 import { SocketContext } from "../context/SocketContext";
 
