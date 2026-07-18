@@ -5,26 +5,29 @@
 /* ── LIGHT THEME (default) ───────────────────────────────── */
 :root {
   --color-background: #ffffff;
-  --color-primary: #2563eb;   /* blue */
+  --color-primary: #2563eb; /* blue */
   --color-text: #000000;
   --color-card: #ffffff;
-  --color-accent: #38bdf8;    /* sky blue */
+  --color-accent: #004e70; /* sky blue */
   --color-secondary: #38bdf8;
+  --color-border: #1d1d1d;
 }
 
 /* ── DARK THEME (applied when <html> has class="dark") ──────
    We only need to override the variables above - every component
    using bg-background / text-text / bg-card etc. updates automatically. */
 .dark {
-  --color-background: #000000;
-  --color-primary: #22d3ee;   /* cyan */
+  --color-background: #262323;
+  --color-primary: #001be6; /* cyan */
   --color-text: #ffffff;
-  --color-card: #1f1f1f;      /* dark gray */
-  --color-accent: #38bdf8;    /* sky blue */
+  --color-card: #181616; /* dark gray */
+  --color-accent: #38bdf8; /* sky blue */
   --color-secondary: #86efac; /* light green */
 }
 
 body {
   margin: 0;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }

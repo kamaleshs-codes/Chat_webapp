@@ -96,7 +96,7 @@ const ChatWindow = ({ selectedUser }) => {
           <h2 className='text-3xl font-bold text-text'>Welcome to NexChat</h2>
 
           {/* Description */}
-          <p className='mt-4 text-base leading-7 text-text/60'>
+          <p className='mt-4 text-base leading-7 text-text'>
             Select a conversation from the sidebar to start chatting with your
             friends and colleagues in real time.
           </p>
@@ -104,7 +104,7 @@ const ChatWindow = ({ selectedUser }) => {
           {/* Tip */}
           <div className='mt-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-5 py-3'>
             <span className='text-xl'>💬</span>
-            <span className='text-sm font-medium text-text/70'>
+            <span className='text-sm font-medium text-text'>
               Choose a chat to begin your conversation.
             </span>
           </div>
@@ -139,7 +139,7 @@ const ChatWindow = ({ selectedUser }) => {
 
             <p
               className={`text-sm font-medium ${
-                isOnline ? "text-green-500" : "text-text/60"
+                isOnline ? "text-green-500" : "text-text"
               }`}>
               {isOnline ? "Online" : "Offline"}
             </p>

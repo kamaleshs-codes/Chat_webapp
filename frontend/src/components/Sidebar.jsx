@@ -44,7 +44,7 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
   return (
     <div className='h-full flex flex-col bg-card text-text border-r-2 border-accent/30 shadow-[10px_0_25px_rgba(0,0,0,0.12)]'>
       {/* ================= Header ================= */}
-      <div className='px-5 py-6 border-b-2 border-accent/40'>
+      <div className='px-5 py-6 border-b-2 border-accent'>
         <div className='flex justify-center'>
           <img
             src={NexChatLogo}
@@ -69,13 +69,13 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
           h-14
           px-4
           rounded-2xl
-          border-2
-          border-accent/40
+          border
+          border-text
           bg-background
           transition-all
           duration-300
           focus-within:border-primary
-          focus-within:ring-4
+          focus-within:ring-2
           focus-within:ring-primary/10
         '>
           <FiSearch size={20} className='text-text/60' />

@@ -96,7 +96,7 @@ const ProfilePanel = () => {
         {!isEditing && (
           <button
             onClick={() => setIsEditing(true)}
-            className="flex items-center gap-1 text-xs text-primary mt-3"
+            className="flex items-center gap-1 text-xs text-accent mt-3"
           >
             <FiEdit2 size={12} /> Edit Profile
           </button>
