@@ -7,9 +7,9 @@
   --color-background: #ffffff;
   --color-primary: #2563eb; /* blue */
   --color-text: #000000;
-  --color-card: #ffffff;
-  --color-accent: #004e70; /* sky blue */
-  --color-secondary: #38bdf8;
+  --color-card: #98b7ae;
+  --color-accent: #00374f; /* sky blue */
+  --color-secondary: #006089;
   --color-border: #1d1d1d;
 }
 
@@ -19,10 +19,11 @@
 .dark {
   --color-background: #262323;
   --color-primary: #001be6; /* cyan */
-  --color-text: #ffffff;
-  --color-card: #181616; /* dark gray */
+  --color-text: #dad8d8;
+  --color-card: #2d1f1f; /* dark gray */
   --color-accent: #38bdf8; /* sky blue */
-  --color-secondary: #86efac; /* light green */
+  --color-secondary: #6f987e; /* light green */
+  --color-border: #a5a4a4;
 }
 
 body {

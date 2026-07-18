@@ -102,7 +102,7 @@ const ChatWindow = ({ selectedUser }) => {
           </p>
 
           {/* Tip */}
-          <div className='mt-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-5 py-3'>
+          <div className='mt-8 inline-flex items-center gap-2 rounded-full border border-primary bg-card px-5 py-3'>
             <span className='text-xl'>💬</span>
             <span className='text-sm font-medium text-text'>
               Choose a chat to begin your conversation.

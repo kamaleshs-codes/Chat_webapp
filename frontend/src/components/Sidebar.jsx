@@ -131,13 +131,14 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
               hover:scale-[1.01]
               ${
                 isSelected
-                  ? "bg-primary/15 border border-primary/40 shadow-md"
-                  : "border border-transparent"
+                  ? "bg-secondary text-background border border-primary/40 shadow-md"
+                  : "border border-text "
               }
             `}>
               {/* Avatar */}
               <div className='relative'>
-                <div className='w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center text-lg font-bold'>
+                <div
+                  className={`w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold ${isSelected ? "bg-background text-text" : "bg-primary text-text"}`}>
                   {u.username.charAt(0).toUpperCase()}
                 </div>
 
@@ -151,7 +152,7 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
               <div className='flex-1 overflow-hidden'>
                 <h4 className='font-semibold truncate'>{u.username}</h4>
 
-                <p className='text-xs text-text/60'>
+                <p className='text-xs font-semibold'>
                   {isOnline ? "Online" : "Offline"}
                 </p>
               </div>

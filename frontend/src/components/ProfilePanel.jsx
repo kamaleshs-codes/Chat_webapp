@@ -16,7 +16,9 @@ const ProfilePanel = () => {
   // We keep theme as simple local state here since only this one
   // component needs to control it - no Context needed for this.
   // isDark is initialized from localStorage so the choice survives refresh.
-  const [isDark, setIsDark] = useState(() => localStorage.getItem("theme") === "dark");
+  const [isDark, setIsDark] = useState(
+    () => localStorage.getItem("theme") === "dark",
+  );
 
   // Whenever isDark changes, add/remove the "dark" class on <html>.
   // Tailwind's darkMode: "class" setting is what makes this work -
@@ -39,54 +41,52 @@ const ProfilePanel = () => {
   };
 
   return (
-    <div className="h-full flex flex-col bg-card text-text border-l border-accent/20 p-5">
+    <div className='h-full flex flex-col bg-card text-text border-l-2 shadow-[-12px_0_25px_rgba(0,0,0,0.18)] border-accent/20 p-5'>
       {/* Avatar + basic info */}
-      <div className="flex flex-col items-center text-center mb-6">
-        <div className="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center text-2xl font-semibold mb-3">
+      <div className='flex flex-col items-center text-center mb-6'>
+        <div className='w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center text-2xl font-semibold mb-3'>
           {user.username.charAt(0).toUpperCase()}
         </div>
 
         {!isEditing ? (
           <>
-            <h2 className="font-semibold text-lg">{user.username}</h2>
-            <p className="text-sm text-text/60">{user.email}</p>
-            <p className="text-sm mt-2">{user.about}</p>
+            <h2 className='font-semibold text-lg'>{user.username}</h2>
+            <p className='text-sm text-text/60'>{user.email}</p>
+            <p className='text-sm mt-2'>{user.about}</p>
           </>
         ) : (
-          <form onSubmit={handleSave} className="w-full text-left">
-            <label className="text-xs">Username</label>
+          <form onSubmit={handleSave} className='w-full text-left'>
+            <label className='text-xs'>Username</label>
             <input
-              name="username"
+              name='username'
               value={formData.username}
               onChange={handleChange}
-              className="w-full mb-2 p-2 text-sm rounded border border-accent/30 bg-background"
+              className='w-full mb-2 p-2 text-sm rounded border border-accent/30 bg-background'
             />
-            <label className="text-xs">Email</label>
+            <label className='text-xs'>Email</label>
             <input
-              name="email"
+              name='email'
               value={formData.email}
               onChange={handleChange}
-              className="w-full mb-2 p-2 text-sm rounded border border-accent/30 bg-background"
+              className='w-full mb-2 p-2 text-sm rounded border border-accent/30 bg-background'
             />
-            <label className="text-xs">About</label>
+            <label className='text-xs'>About</label>
             <textarea
-              name="about"
+              name='about'
               value={formData.about}
               onChange={handleChange}
-              className="w-full mb-3 p-2 text-sm rounded border border-accent/30 bg-background"
+              className='w-full mb-3 p-2 text-sm rounded border border-accent/30 bg-background'
             />
-            <div className="flex gap-2">
+            <div className='flex gap-2'>
               <button
-                type="submit"
-                className="flex-1 bg-primary text-white py-1.5 rounded text-sm"
-              >
+                type='submit'
+                className='flex-1 bg-primary text-white py-1.5 rounded text-sm'>
                 Save
               </button>
               <button
-                type="button"
+                type='button'
                 onClick={() => setIsEditing(false)}
-                className="flex-1 border border-accent/30 py-1.5 rounded text-sm"
-              >
+                className='flex-1 border border-accent/30 py-1.5 rounded text-sm'>
                 Cancel
               </button>
             </div>
@@ -96,19 +96,17 @@ const ProfilePanel = () => {
         {!isEditing && (
           <button
             onClick={() => setIsEditing(true)}
-            className="flex items-center gap-1 text-xs text-accent mt-3"
-          >
+            className='flex items-center gap-1 text-xs text-accent mt-3'>
             <FiEdit2 size={12} /> Edit Profile
           </button>
         )}
       </div>
 
-      <div className="mt-auto flex flex-col gap-2">
+      <div className='mt-auto flex flex-col gap-2'>
         {/* Theme toggle */}
         <button
           onClick={() => setIsDark(!isDark)}
-          className="flex items-center justify-center gap-2 py-2 rounded border border-accent/30 text-sm hover:bg-accent/10"
-        >
+          className='flex items-center justify-center gap-2 py-2 rounded border border-text text-sm hover:bg-accent/10'>
           {isDark ? <FiSun /> : <FiMoon />}
           {isDark ? "Light Mode" : "Dark Mode"}
         </button>
@@ -116,8 +114,7 @@ const ProfilePanel = () => {
         {/* Logout */}
         <button
           onClick={logout}
-          className="flex items-center justify-center gap-2 py-2 rounded bg-red-500 text-white text-sm hover:opacity-90"
-        >
+          className='flex items-center justify-center gap-2 py-2 rounded bg-red-500 text-white text-sm hover:opacity-90'>
           <FiLogOut /> Logout
         </button>
       </div>

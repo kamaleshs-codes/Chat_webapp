@@ -25,12 +25,12 @@ const MessageInput = ({ onSend }) => {
         px-5
         rounded-2xl
         border-2
-        border-accent/30
+        border-text
         bg-background
         transition-all
         duration-300
         focus-within:border-primary
-        focus-within:ring-4
+        focus-within:ring-1
         focus-within:ring-primary/10
       '>
         <input
@@ -42,6 +42,7 @@ const MessageInput = ({ onSend }) => {
           w-full
           bg-transparent
           outline-none
+          text-text
           text-[15px]
           font-medium
           placeholder:text-text/50
