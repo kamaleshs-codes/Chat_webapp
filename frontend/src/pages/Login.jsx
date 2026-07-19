@@ -33,8 +33,8 @@ const Login = () => {
     <div className='flex items-center justify-center h-screen bg-background text-text px-4'>
       <form
         onSubmit={handleSubmit}
-        className='w-full max-w-sm bg-card p-8 rounded-xl shadow-md border border-accent/20'>
-        <h1 className='text-2xl font-bold mb-6 text-primary'>Welcome back</h1>
+        className='w-full max-w-sm bg-card p-8 rounded-xl shadow-2xl'>
+        <h1 className='text-2xl font-bold mb-6 text-accent'>Welcome back</h1>
 
         {error && (
           <p className='bg-red-100 text-red-700 text-sm p-2 rounded mb-4'>
@@ -49,7 +49,7 @@ const Login = () => {
           value={formData.email}
           onChange={handleChange}
           required
-          className='w-full mb-4 p-2 rounded border border-gray-300 bg-transparent focus:outline-none focus:ring-2 focus:ring-primary'
+          className='w-full mb-4 p-2 rounded  bg-background border border-accent focus:outline-none focus:ring-2 focus:ring-primary'
         />
 
         <label className='block text-sm mb-1'>Password</label>
@@ -59,7 +59,7 @@ const Login = () => {
           value={formData.password}
           onChange={handleChange}
           required
-          className='w-full mb-6 p-2 rounded border border-gray-300 bg-transparent focus:outline-none focus:ring-2 focus:ring-primary'
+          className='w-full mb-6 p-2 rounded bg-background border border-accent focus:outline-none focus:ring-2 focus:ring-primary'
         />
 
         <button

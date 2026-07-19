@@ -36,9 +36,9 @@ const Register = () => {
     <div className="flex items-center justify-center h-screen bg-background text-text px-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm bg-card p-8 rounded-xl shadow-md border border-accent/20"
+        className="w-full max-w-sm bg-card p-8 rounded-xl shadow-2xl"
       >
-        <h1 className="text-2xl font-bold mb-6 text-primary">Create an account</h1>
+        <h1 className="text-2xl font-bold mb-6 text-accent">Create an account</h1>
 
         {error && (
           <p className="bg-red-100 text-red-700 text-sm p-2 rounded mb-4">{error}</p>
@@ -51,7 +51,7 @@ const Register = () => {
           value={formData.username}
           onChange={handleChange}
           required
-          className="w-full mb-4 p-2 rounded border border-gray-300 bg-transparent focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full mb-4 p-2 rounded border border-accent bg-background focus:outline-none focus:ring-2 focus:ring-primary"
         />
 
         <label className="block text-sm mb-1">Email</label>
@@ -61,7 +61,7 @@ const Register = () => {
           value={formData.email}
           onChange={handleChange}
           required
-          className="w-full mb-4 p-2 rounded border border-gray-300 bg-transparent focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full mb-4 p-2 rounded border border-accent bg-background focus:outline-none focus:ring-2 focus:ring-primary"
         />
 
         <label className="block text-sm mb-1">Password</label>
@@ -72,7 +72,7 @@ const Register = () => {
           onChange={handleChange}
           required
           minLength={6}
-          className="w-full mb-6 p-2 rounded border border-gray-300 bg-transparent focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full mb-6 p-2 rounded border border-accent bg-background focus:outline-none focus:ring-2 focus:ring-primary"
         />
 
         <button
