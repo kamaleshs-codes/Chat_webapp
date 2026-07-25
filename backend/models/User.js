@@ -1,7 +1,5 @@
 const mongoose = require("mongoose");
 
-// This schema defines what a "User" document looks like in MongoDB.
-// Every field here becomes a column-like property on each user document.
 const userSchema = new mongoose.Schema(
   {
     username: {
@@ -19,7 +17,7 @@ const userSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: true, // Stored as a bcrypt HASH, never plain text
+      required: true, 
     },
     about: {
       type: String,
@@ -27,11 +25,11 @@ const userSchema = new mongoose.Schema(
     },
     profilePicture: {
       type: String,
-      default: "", // We'll store a URL/path here later
+      default: "", 
     },
   },
   {
-    timestamps: true, // Automatically adds createdAt and updatedAt fields
+    timestamps: true, 
   },
 );
 

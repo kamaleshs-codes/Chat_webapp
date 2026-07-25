@@ -40,12 +40,6 @@ app.use("/api/messages", messageRoutes);
 // Error handler must be registered LAST, after all routes
 app.use(errorHandler);
 
-// ── WHY http.createServer(app) INSTEAD OF app.listen() DIRECTLY? ────
-// Socket.IO needs to attach itself to the raw HTTP server, not just
-// the Express app. Express is actually just a request handler function
-// that we plug into Node's built-in http server. Normally app.listen()
-// does this wrapping for us invisibly - here we do it manually so we
-// can also hand the SAME server instance to Socket.IO below.
 const httpServer = http.createServer(app);
 
 // Attach Socket.IO to the same server that Express is using

@@ -10,11 +10,8 @@ const ChatWindow = ({ selectedUser }) => {
   const { socket, onlineUsers } = useContext(SocketContext);
   const [messages, setMessages] = useState([]);
 
-  // A ref to an empty div at the very bottom of the message list.
-  // Scrolling this into view is the simplest way to achieve auto-scroll.
   const bottomRef = useRef(null);
 
-  // Load message history whenever the selected conversation changes
   useEffect(() => {
     if (!selectedUser) return;
 
@@ -26,30 +23,20 @@ const ChatWindow = ({ selectedUser }) => {
     fetchMessages();
   }, [selectedUser]);
 
-  // Listen for incoming real-time messages via Socket.IO.
-  // This effect re-runs if `socket` or `selectedUser` changes so the
-  // listener always has the CURRENT selectedUser, avoiding stale data.
   useEffect(() => {
     if (!socket) return;
 
     const handleReceiveMessage = (message) => {
-      // Only add it to the visible chat if it belongs to the
-      // conversation currently open on screen.
       if (selectedUser && message.sender === selectedUser._id) {
         setMessages((prev) => [...prev, message]);
       }
     };
-
     socket.on("receiveMessage", handleReceiveMessage);
-
-    // Cleanup: remove this exact listener before the effect re-runs,
-    // otherwise old listeners pile up and messages get duplicated.
     return () => {
       socket.off("receiveMessage", handleReceiveMessage);
     };
   }, [socket, selectedUser]);
 
-  // Auto-scroll to the newest message every time the list updates
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
@@ -117,7 +104,7 @@ const ChatWindow = ({ selectedUser }) => {
 
   return (
     <div className='flex flex-col h-full bg-background'>
-      {/* ================= Chat Header ================= */}
+      {/* Chat Header */}
       <div className='flex items-center justify-between px-6 py-4 bg-card border-b-2 border-accent/30 shadow-sm'>
         <div className='flex items-center gap-4'>
           {/* Avatar */}
@@ -127,7 +114,7 @@ const ChatWindow = ({ selectedUser }) => {
             </div>
 
             {isOnline && (
-              <span className='absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-green-500 border-2 border-card'></span>
+              <span className='absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-green-800 border-2 border-card'></span>
             )}
           </div>
 
@@ -139,7 +126,7 @@ const ChatWindow = ({ selectedUser }) => {
 
             <p
               className={`text-sm font-medium ${
-                isOnline ? "text-green-500" : "text-text"
+                isOnline ? "text-green-800" : "text-text"
               }`}>
               {isOnline ? "Online" : "Offline"}
             </p>
@@ -147,7 +134,6 @@ const ChatWindow = ({ selectedUser }) => {
         </div>
       </div>
 
-      {/* ================= Messages ================= */}
       <div className='flex-1 overflow-y-auto px-6 py-5 bg-background'>
         {messages.map((msg) => (
           <MessageBubble
@@ -160,7 +146,6 @@ const ChatWindow = ({ selectedUser }) => {
         <div ref={bottomRef}></div>
       </div>
 
-      {/* ================= Footer ================= */}
       <div className='bg-card border-t-2 border-accent/20 px-5 py-4'>
         <MessageInput onSend={handleSend} />
       </div>

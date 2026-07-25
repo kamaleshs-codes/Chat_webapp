@@ -1,20 +1,14 @@
 import { useState, useEffect, useContext } from "react";
 import { FiSearch } from "react-icons/fi";
-// import NexChatIcon from "../assets/nexchat-icon.ico";
-// import NexChatLogo from "../assets/nexchat-logo.png";
 import NexChatLogo from "../assets/brandlogo.png";
 import api from "../services/api";
 import { SocketContext } from "../context/SocketContext";
 
-// Sidebar shows the full user list, highlights who's online, and lets
-// the parent (Chat page) know which user was clicked so it can open
-// that conversation in the middle column.
 const Sidebar = ({ selectedUser, onSelectUser }) => {
   const { onlineUsers } = useContext(SocketContext);
   const [users, setUsers] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Load the full user list once when the sidebar mounts
   useEffect(() => {
     const fetchUsers = async () => {
       const { data } = await api.get("/users");
@@ -23,8 +17,6 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
     fetchUsers();
   }, []);
 
-  // Debounced-free simple search: whenever searchTerm changes, ask the
-  // backend to search. If search box is empty, reload the full list.
   useEffect(() => {
     const search = async () => {
       if (searchTerm.trim() === "") {
@@ -36,14 +28,13 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
       setUsers(data);
     };
 
-    // Small delay so we don't fire a request on every single keystroke
     const timeout = setTimeout(search, 300);
     return () => clearTimeout(timeout);
   }, [searchTerm]);
 
   return (
     <div className='h-full flex flex-col bg-card text-text border-r-2 border-accent/30 shadow-[10px_0_25px_rgba(0,0,0,0.12)]'>
-      {/* ================= Header ================= */}
+      {/* Header  */}
       <div className='px-5 py-6 border-b-2 border-accent'>
         <div className='flex justify-center'>
           <img
@@ -59,7 +50,7 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
         </p>
       </div>
 
-      {/* ================= Search ================= */}
+      {/* Search */}
       <div className='px-4 py-5'>
         <div
           className='
@@ -98,7 +89,7 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
         </div>
       </div>
 
-      {/* ================= Conversations ================= */}
+      {/* Conversations */}
 
       <div className='px-4 mb-2'>
         <h3 className='text-xs uppercase tracking-[0.2em] font-bold text-text/50'>
@@ -142,8 +133,10 @@ const Sidebar = ({ selectedUser, onSelectUser }) => {
                   {u.username.charAt(0).toUpperCase()}
                 </div>
 
-                {isOnline && (
+                {isOnline ? isOnline && (
                   <span className='absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-green-500 border-2 border-card'></span>
+                ) : (
+                  <span className='absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-red-500 border-2 border-card'></span>
                 )}
               </div>
 
